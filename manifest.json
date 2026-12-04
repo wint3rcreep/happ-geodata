@@ -1,12 +1,12 @@
 {
-  "built_at": "2026-12-03T07:43:25.954304+00:00",
+  "built_at": "2026-12-04T08:00:21.653822+00:00",
   "sources": {
     "geosite": "https://raw.githubusercontent.com/runetfreedom/russia-v2ray-rules-dat/release/geosite.dat",
     "geoip": "https://raw.githubusercontent.com/runetfreedom/russia-v2ray-rules-dat/release/geoip.dat",
     "geoblock": "https://raw.githubusercontent.com/itdoginfo/allow-domains/main/Categories/geoblock.lst"
   },
   "counts": {
-    "ru-blocked": 72945,
+    "ru-blocked": 72946,
     "private": 133,
     "geo-block": 465,
     "beemoov": 18
@@ -36,12 +36,12 @@
   ],
   "files": {
     "geosite.dat": {
-      "bytes": 1525620,
-      "sha256": "6d8204e3b552b12adb703bf9106774affd9449d3ad5dab14c4a6f3b9c1c61179"
+      "bytes": 1525645,
+      "sha256": "28a21bac3f02a4ce6a3ac762826c68923a9e8fd69a7efb6e5c378df2df52d17c"
     },
     "geoip.dat": {
-      "bytes": 18127409,
-      "sha256": "9f52e140fc614e6d7cffc985a882a7f27674b989e48d19aa5316854b6ce647eb"
+      "bytes": 18203577,
+      "sha256": "3e4b608dc01706c46adfc601ab892ca25599329fa4ab6659ccb3b93b88776709"
     }
   }
 }
