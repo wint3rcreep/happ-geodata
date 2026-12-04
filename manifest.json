@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-04T08:00:21.653822+00:00",
+  "built_at": "2026-12-04T20:57:42.034118+00:00",
   "sources": {
     "geosite": "https://raw.githubusercontent.com/runetfreedom/russia-v2ray-rules-dat/release/geosite.dat",
     "geoip": "https://raw.githubusercontent.com/runetfreedom/russia-v2ray-rules-dat/release/geoip.dat",
@@ -40,8 +40,8 @@
       "sha256": "28a21bac3f02a4ce6a3ac762826c68923a9e8fd69a7efb6e5c378df2df52d17c"
     },
     "geoip.dat": {
-      "bytes": 18203577,
-      "sha256": "3e4b608dc01706c46adfc601ab892ca25599329fa4ab6659ccb3b93b88776709"
+      "bytes": 18203497,
+      "sha256": "ae1be1a697f6a87dab6aeb6360e277778a1d58fb57575b6c9425ac0cc2c8dac0"
     }
   }
 }
