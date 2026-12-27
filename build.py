@@ -60,8 +60,8 @@ def build(root):
  tmp=pathlib.Path(tempfile.mkdtemp(prefix='.build-',dir=root))
  try:
   raw=fetch(BASE+'geosite.dat');cats=categories(raw)
-  blocked=domains(cats['ru-blocked']);private=domains(cats['private'])
-  if len(blocked)<1000 or not private:raise ValueError('unexpected upstream cardinality')
+  blocked=domains(cats['ru-blocked']);private=domains(cats['private']);ads=domains(cats['category-ads-all'])
+  if len(blocked)<1000 or not private or not ads:raise ValueError('unexpected upstream cardinality')
   text=fetch(GEO).decode();ds=[]
   for l in text.splitlines():
    d=l.split('#',1)[0].strip().lower().rstrip('.')
@@ -73,11 +73,12 @@ def build(root):
   # Keep categories independent for auditability, count exact overlap only.
   exact={d for t,d in blocked if t==2}
   overlap=sorted(exact&set(ds))
-  output=b''.join(blob(1,g) for g in [cats['private'],cats['ru-blocked'],group('geo-block',ds),group('beemoov',sorted(set(BEEMOOV)))])
+  output=b''.join(blob(1,g) for g in [cats['private'],cats['ru-blocked'],cats['category-ads-all'],group('geo-block',ds),group('beemoov',sorted(set(BEEMOOV)))])
   parsed=categories(output)
-  assert set(parsed)=={'private','ru-blocked','geo-block','beemoov'}
+  assert set(parsed)=={'private','ru-blocked','category-ads-all','geo-block','beemoov'}
   assert domains(parsed['geo-block'])==[(2,d) for d in ds]
   assert domains(parsed['ru-blocked'])==blocked
+  assert parsed['category-ads-all']==cats['category-ads-all']
   ip=fetch(BASE+'geoip.dat');ips=categories(ip)
   if 'private' not in ips or 'ru' not in ips:raise ValueError('geoip missing required categories')
   for _,g in ips.items():
@@ -85,7 +86,7 @@ def build(root):
     if k==2:
      f=dict(fields(v));address=ipaddress.ip_address(f[1]);prefix=f.get(2,0)
      if prefix>address.max_prefixlen:raise ValueError('invalid CIDR')
-  manifest={'built_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sources':{'geosite':BASE+'geosite.dat','geoip':BASE+'geoip.dat','geoblock':GEO},'counts':{'ru-blocked':len(blocked),'private':len(private),'geo-block':len(ds),'beemoov':len(BEEMOOV)},'exact_suffix_overlap_geoblock_ru_blocked':len(overlap),'overlap_examples':overlap[:20],'files':{}}
+  manifest={'built_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sources':{'geosite':BASE+'geosite.dat','geoip':BASE+'geoip.dat','geoblock':GEO},'counts':{'ru-blocked':len(blocked),'private':len(private),'category-ads-all':len(ads),'geo-block':len(ds),'beemoov':len(BEEMOOV)},'exact_suffix_overlap_geoblock_ru_blocked':len(overlap),'overlap_examples':overlap[:20],'files':{}}
   for name,b in [('geosite.dat',output),('geoip.dat',ip)]:
    (tmp/name).write_bytes(b);manifest['files'][name]={'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}
   (tmp/'manifest.json').write_text(json.dumps(manifest,indent=2))

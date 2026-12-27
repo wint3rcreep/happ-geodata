@@ -11,6 +11,7 @@ Minimal Xray-compatible GeoSite for selective proxy routing, refreshed every six
 GeoSite categories:
 - `private`: original RunetFreedom group, unchanged.
 - `ru-blocked`: original RunetFreedom group, unchanged.
+- `category-ads-all`: complete original RunetFreedom ad/tracker group, preserved byte-for-byte for Happ's `geosite:category-ads-all` blocking rule (including upstream attributes). Missing, empty or malformed groups fail the build without replacing the previous generation.
 - `geo-block`: suffix rules from itdoginfo GeoBlock.
 - `beemoov`: maintained publisher/game suffix rules in build.py.
 
