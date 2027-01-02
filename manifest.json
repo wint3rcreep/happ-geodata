@@ -1,18 +1,18 @@
 {
-  "built_at": "2027-01-01T19:58:19.495464+00:00",
+  "built_at": "2027-01-02T06:40:24.304388+00:00",
   "sources": {
     "geosite": "https://raw.githubusercontent.com/runetfreedom/russia-v2ray-rules-dat/release/geosite.dat",
     "geoip": "https://raw.githubusercontent.com/runetfreedom/russia-v2ray-rules-dat/release/geoip.dat",
     "geoblock": "https://raw.githubusercontent.com/itdoginfo/allow-domains/main/Categories/geoblock.lst"
   },
   "counts": {
-    "ru-blocked": 72946,
+    "ru-blocked": 72891,
     "private": 133,
-    "category-ads-all": 205927,
+    "category-ads-all": 206085,
     "geo-block": 465,
     "beemoov": 18
   },
-  "exact_suffix_overlap_geoblock_ru_blocked": 105,
+  "exact_suffix_overlap_geoblock_ru_blocked": 101,
   "overlap_examples": [
     "4pda.to",
     "adobe.com",
@@ -21,7 +21,6 @@
     "ai.com",
     "alphacoders.com",
     "ansys.com",
-    "anthropic.com",
     "atlassian.com",
     "autodesk.com",
     "brawlstarsgame.com",
@@ -33,16 +32,17 @@
     "cisco.com",
     "citrix.com",
     "clamav.net",
-    "clashofclans.com"
+    "clashofclans.com",
+    "clashroyaleapp.com"
   ],
   "files": {
     "geosite.dat": {
-      "bytes": 6889612,
-      "sha256": "321d3765208dec05c7efaecac51d05c235ae8b534dffe0ca18700a7b32ca6fb0"
+      "bytes": 6892264,
+      "sha256": "a12d66af8ac484c78a14eca3ee91b620733e5b061b5f402534bae3fac18ee64a"
     },
     "geoip.dat": {
-      "bytes": 18327698,
-      "sha256": "3f8ac26e1b5585aebaa5977c1bd585c4755ab2becef132f1484c587904767318"
+      "bytes": 18327338,
+      "sha256": "419c08820cd6720b6336aec80fed302f6fc469d57c2e1a999f54f8f52c68f967"
     }
   }
 }
